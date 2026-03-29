@@ -1,16 +1,17 @@
 package routes
 
 import (
-	_ "BizMart/docs"
-	"BizMart/internal/controllers"
-	"BizMart/internal/controllers/middlewares"
-	"BizMart/internal/security"
+	_ "Findora/docs"
+	"Findora/internal/controllers"
+	"Findora/internal/controllers/middlewares"
+	"Findora/internal/security"
+	"os"
+
 	"github.com/gin-gonic/gin"
 	"github.com/markbates/goth"
 	"github.com/markbates/goth/providers/google"
 	swaggerFiles "github.com/swaggo/files"
 	"github.com/swaggo/gin-swagger"
-	"os"
 )
 
 func InitRoutes(r *gin.Engine) *gin.Engine {

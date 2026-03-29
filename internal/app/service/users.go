@@ -1,12 +1,11 @@
 package service
 
 import (
-	"BizMart/internal/app/models"
-	"BizMart/internal/repository"
-	"BizMart/pkg/brokers/kafka"
-	"BizMart/pkg/errs"
-	"BizMart/pkg/logger"
-	"BizMart/pkg/utils"
+	"Findora/internal/app/models"
+	"Findora/internal/repository"
+	"Findora/pkg/errs"
+	"Findora/pkg/logger"
+	"Findora/pkg/utils"
 	"fmt"
 )
 
@@ -54,13 +53,6 @@ func CreateUser(user models.User) (uint, error) {
 
 	if userDB, err = repository.CreateUser(user); err != nil {
 		return 0, fmt.Errorf("failed to create user: %w", err)
-	}
-
-	err = kafka.SendMessage(userDB)
-	if err != nil {
-		logger.Error.Printf("failed to send kafka message: %s", err.Error())
-
-		return 0, err
 	}
 
 	return userDB.ID, nil

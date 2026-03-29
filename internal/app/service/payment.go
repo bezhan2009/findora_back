@@ -1,9 +1,9 @@
 package service
 
 import (
-	"BizMart/internal/app/models"
-	"BizMart/internal/repository"
-	"BizMart/pkg/errs"
+	"Findora/internal/app/models"
+	"Findora/internal/repository"
+	"Findora/pkg/errs"
 	"errors"
 	"github.com/gin-gonic/gin"
 )

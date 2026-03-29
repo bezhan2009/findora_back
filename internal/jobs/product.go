@@ -5,9 +5,9 @@ import (
 	"log"
 	"time"
 
-	models2 "BizMart/internal/app/models"
-	"BizMart/internal/repository"
-	"BizMart/pkg/db"
+	models2 "Findora/internal/app/models"
+	"Findora/internal/repository"
+	"Findora/pkg/db"
 )
 
 const cacheKey = "cachedProducts"

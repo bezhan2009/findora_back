@@ -1,8 +1,8 @@
 package utils
 
 import (
-	"BizMart/internal/security"
-	"BizMart/pkg/errs"
+	"Findora/internal/security"
+	"Findora/pkg/errs"
 	"fmt"
 	"github.com/dgrijalva/jwt-go"
 	"os"

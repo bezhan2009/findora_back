@@ -1,7 +1,7 @@
 package logger
 
 import (
-	"BizMart/internal/security"
+	"Findora/internal/security"
 	"fmt"
 	"github.com/gin-gonic/gin"
 	"gopkg.in/natefinch/lumberjack.v2"

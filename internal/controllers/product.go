@@ -1,17 +1,18 @@
 package controllers
 
 import (
-	"BizMart/internal/app/models"
-	"BizMart/internal/app/service"
-	"BizMart/internal/controllers/middlewares"
-	"BizMart/internal/jobs"
-	"BizMart/internal/repository"
-	"BizMart/pkg/db"
-	"BizMart/pkg/errs"
-	"BizMart/pkg/logger"
-	"github.com/gin-gonic/gin"
+	"Findora/internal/app/models"
+	"Findora/internal/app/service"
+	"Findora/internal/controllers/middlewares"
+	"Findora/internal/jobs"
+	"Findora/internal/repository"
+	"Findora/pkg/db"
+	"Findora/pkg/errs"
+	"Findora/pkg/logger"
 	"net/http"
 	"strconv"
+
+	"github.com/gin-gonic/gin"
 )
 
 // GetAllProducts godoc

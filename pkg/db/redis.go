@@ -1,7 +1,7 @@
 package db
 
 import (
-	"BizMart/internal/app/models"
+	"Findora/internal/app/models"
 	"context"
 	"fmt"
 	"log"

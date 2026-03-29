@@ -1,9 +1,9 @@
 package repository
 
 import (
-	"BizMart/internal/app/models"
-	"BizMart/pkg/db"
-	"BizMart/pkg/logger"
+	"Findora/internal/app/models"
+	"Findora/pkg/db"
+	"Findora/pkg/logger"
 )
 
 func GetAllProductReviews(productID uint) ([]models.Review, error) {

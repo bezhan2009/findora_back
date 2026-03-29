@@ -1,9 +1,9 @@
 package grpc
 
 import (
-	"BizMart/internal/app/models"
-	"BizMart/internal/security"
-	"BizMart/pkg/logger"
+	"Findora/internal/app/models"
+	"Findora/internal/security"
+	"Findora/pkg/logger"
 	"context"
 	"crypto/aes"
 	"crypto/cipher"

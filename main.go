@@ -1,42 +1,40 @@
 package main
 
 import (
-	"BizMart/configs"
-	ssogrpc "BizMart/internal/clients/sso/grpc"
-	"BizMart/internal/jobs"
-	"BizMart/internal/repository"
-	"BizMart/internal/routes"
-	security2 "BizMart/internal/security"
-	"BizMart/internal/server"
-	"BizMart/pkg/brokers/kafka"
-	db2 "BizMart/pkg/db"
-	"BizMart/pkg/logger"
+	"Findora/configs"
+	"Findora/internal/jobs"
+	"Findora/internal/routes"
+	security2 "Findora/internal/security"
+	"Findora/internal/server"
+	db2 "Findora/pkg/db"
+	"Findora/pkg/logger"
 	"context"
 	"errors"
 	"fmt"
-	"github.com/fatih/color"
-	"github.com/gin-gonic/gin"
-	"github.com/joho/godotenv"
 	"log"
 	"net/http"
 	"os"
 	"os/signal"
 	"syscall"
+
+	"github.com/fatih/color"
+	"github.com/gin-gonic/gin"
+	"github.com/joho/godotenv"
 )
 
 var err error
 
-// @title BizMart API
+// @title Findora API
 // @version 1.3.2
 
-// @description API Server for BizMart Application
+// @description API Server for Findora Application
 // @BasePath /
 
 // @securityDefinitions.apikey ApiKeyAuth
 // @in header
 // @name Authorization
 func main() {
-	fmt.Println("STARTING BIZMART")
+	fmt.Println("STARTING Findora")
 	red := color.New(color.FgRed).SprintFunc()
 	green := color.New(color.FgGreen).SprintFunc()
 	yellow := color.New(color.FgYellow).SprintFunc()
@@ -75,10 +73,10 @@ func main() {
 		panic(err)
 	}
 
-	err = kafka.CreateProducer(security2.AppSettings.KafkaParams)
-	if err != nil {
-		panic(err)
-	}
+	//err = kafka.CreateProducer(security2.AppSettings.KafkaParams)
+	//if err != nil {
+	//	panic(err)
+	//}
 
 	router := gin.Default()
 
@@ -88,18 +86,6 @@ func main() {
 			log.Fatalf("Error while starting HTTP Service: %s", err)
 		}
 	}()
-
-	err = ssogrpc.New(
-		context.Background(),
-		security2.AppSettings.Clients.SSO.ClientAddress,
-		security2.AppSettings.Clients.SSO.Timeout,
-		security2.AppSettings.Clients.SSO.RetriesCount,
-	)
-	if err != nil {
-		panic(err)
-	}
-
-	go repository.SynchronizationUserTable(security2.AppSettings.KafkaParams)
 
 	go jobs.UpdateProductCache()
 	quit := make(chan os.Signal, 1)

@@ -1,9 +1,9 @@
 package middlewares
 
 import (
-	"BizMart/internal/repository"
-	"BizMart/pkg/errs"
-	"BizMart/pkg/utils"
+	"Findora/internal/repository"
+	"Findora/pkg/errs"
+	"Findora/pkg/utils"
 	"github.com/gin-gonic/gin"
 	"net/http"
 	"os"

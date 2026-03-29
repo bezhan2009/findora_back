@@ -1,7 +1,7 @@
 package controllers
 
 import (
-	ssogrpc "BizMart/internal/clients/sso/grpc"
+	ssogrpc "Findora/internal/clients/sso/grpc"
 	"context"
 	"github.com/gin-gonic/gin"
 	"net/http"

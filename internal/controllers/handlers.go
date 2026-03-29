@@ -1,8 +1,8 @@
 package controllers
 
 import (
-	"BizMart/pkg/errs"
-	"BizMart/pkg/logger"
+	"Findora/pkg/errs"
+	"Findora/pkg/logger"
 	"errors"
 	"github.com/gin-gonic/gin"
 	"google.golang.org/grpc/codes"

@@ -1,9 +1,9 @@
 package repository
 
 import (
-	"BizMart/internal/app/models"
-	db2 "BizMart/pkg/db"
-	"BizMart/pkg/errs"
+	"Findora/internal/app/models"
+	db2 "Findora/pkg/db"
+	"Findora/pkg/errs"
 	"errors"
 	"gorm.io/gorm"
 )

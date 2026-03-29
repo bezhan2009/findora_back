@@ -1,7 +1,7 @@
 package configs
 
 import (
-	"BizMart/internal/app/models"
+	"Findora/internal/app/models"
 	"encoding/json"
 	"errors"
 	"fmt"

@@ -1,7 +1,7 @@
 package controllers
 
 import (
-	"BizMart/pkg/utils"
+	"Findora/pkg/utils"
 	"github.com/gin-gonic/gin"
 	"strings"
 )

@@ -1,75 +1,14 @@
 package repository
 
 import (
-	"BizMart/internal/app/models"
-	"BizMart/pkg/db"
-	"BizMart/pkg/errs"
-	"BizMart/pkg/logger"
-	"encoding/json"
+	"Findora/internal/app/models"
+	"Findora/pkg/db"
+	"Findora/pkg/errs"
+	"Findora/pkg/logger"
 	"errors"
-	"fmt"
-	"github.com/confluentinc/confluent-kafka-go/v2/kafka"
+
 	"gorm.io/gorm"
-	"sync"
 )
-
-const WorkerCount = 5 // Количество параллельных горутин
-
-func SynchronizationUserTable(params models.KafkaParams) {
-	consumer, err := kafka.NewConsumer(&kafka.ConfigMap{
-		"bootstrap.servers": fmt.Sprintf("%s:%d", params.Host, params.Port),
-		"group.id":          params.GroupID,
-		"auto.offset.reset": params.AutoOffsetReset,
-	})
-	if err != nil {
-		panic(err)
-	}
-	defer consumer.Close()
-
-	err = consumer.Subscribe(params.Topic, nil)
-	if err != nil {
-		panic(err)
-	}
-
-	fmt.Println("Consumer started, waiting for messages...")
-
-	// Канал для передачи задач в воркеры
-	jobs := make(chan models.User, 100) // Буферизованный канал, чтобы не блокировать чтение
-
-	// Запускаем воркеров
-	var wg sync.WaitGroup
-	for i := 0; i < WorkerCount; i++ {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
-			for user := range jobs {
-				CreateUser(user) // Создание пользователя в БД
-			}
-		}()
-	}
-
-	// Основной цикл обработки сообщений
-	for {
-		msg, err := consumer.ReadMessage(-1)
-		if err != nil {
-			logger.Error.Printf("[SynchronizationUserTable] Failed to read Kafka message: %s\n", err)
-			continue
-		}
-
-		var user models.User
-		if err = json.Unmarshal(msg.Value, &user); err != nil {
-			logger.Error.Printf("[SynchronizationUserTable] Failed to unmarshal Kafka message: %s\n", err)
-			continue
-		}
-
-		// Отправляем задачу в канал
-		jobs <- user
-	}
-
-	// Закрываем канал и ждем завершения всех воркеров
-	close(jobs)
-	wg.Wait()
-}
 
 func GetAllUsers() (users []models.User, err error) {
 	err = db.GetDBConn().Find(&users).Error

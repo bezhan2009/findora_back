@@ -15,7 +15,7 @@
     "gin_mode": "release",
     "port_run": "8585",
     "server_url": "localhost",
-    "server_name": "BizMart_service",
+    "server_name": "Findora_service",
     "env": "localhost"
   },
   "postgres_params": {

@@ -1,7 +1,7 @@
 package security
 
 import (
-	"BizMart/internal/app/models"
+	"Findora/internal/app/models"
 )
 
 var AppSettings models.Configs

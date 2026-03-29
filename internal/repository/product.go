@@ -1,9 +1,9 @@
 package repository
 
 import (
-	models2 "BizMart/internal/app/models"
-	"BizMart/pkg/db"
-	"BizMart/pkg/logger"
+	models2 "Findora/internal/app/models"
+	"Findora/pkg/db"
+	"Findora/pkg/logger"
 	"sort"
 )
 

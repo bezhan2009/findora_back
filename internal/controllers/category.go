@@ -1,10 +1,10 @@
 package controllers
 
 import (
-	"BizMart/internal/app/models"
-	"BizMart/internal/app/service"
-	"BizMart/internal/repository"
-	"BizMart/pkg/errs"
+	"Findora/internal/app/models"
+	"Findora/internal/app/service"
+	"Findora/internal/repository"
+	"Findora/pkg/errs"
 	"errors"
 	"github.com/gin-gonic/gin"
 	"net/http"

@@ -1,7 +1,7 @@
 package db
 
 import (
-	"BizMart/internal/security"
+	"Findora/internal/security"
 	"fmt"
 	_ "github.com/jinzhu/gorm/dialects/postgres"
 	"gorm.io/driver/postgres"

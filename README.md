@@ -1,5 +1,5 @@
 
-# BizMart
+# Findora
 
 ![Go Version](https://img.shields.io/badge/Go-1.23.6-blue)
 ![GIN](https://img.shields.io/badge/GIN-blue)
@@ -28,11 +28,11 @@
 1. Убедитесь, что у вас установлен Go 1.23.6, а так же Docker.
 2. Клонируйте репозиторий:
    ```bash
-   git clone --recurse-submodules https://github.com/BizMart.git
+   git clone --recurse-submodules https://github.com/Findora.git
    ```
 3. Перейдите в директорию проекта:
    ```bash
-   cd BizMart
+   cd Findora
    ```
 4. Запустите проект:
    ```bash

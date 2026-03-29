@@ -1,10 +1,10 @@
 package repository
 
 import (
-	"BizMart/internal/app/models"
-	"BizMart/pkg/db"
-	"BizMart/pkg/errs"
-	"BizMart/pkg/logger"
+	"Findora/internal/app/models"
+	"Findora/pkg/db"
+	"Findora/pkg/errs"
+	"Findora/pkg/logger"
 )
 
 func GetOrderStatusByID(orderStatusID uint) (models.OrderStatus, error) {

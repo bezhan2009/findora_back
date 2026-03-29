@@ -1,7 +1,7 @@
 package repository
 
 import (
-	"BizMart/pkg/errs"
+	"Findora/pkg/errs"
 	"errors"
 	"gorm.io/gorm"
 	"strings"

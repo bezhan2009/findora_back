@@ -9,7 +9,6 @@ type Configs struct {
 	RedisParams     RedisParams     `json:"redis_params"`
 	KafkaParams     KafkaParams     `json:"kafka_params"`
 	ProvidersParams ProvidersConfig `json:"providers"`
-	Clients         ClientsConfig   `json:"clients"`
 	Auth            Auth            `json:"auth"`
 }
 
@@ -63,17 +62,6 @@ type KafkaParams struct {
 type Auth struct {
 	JwtSecretKey  string        `json:"jwt_secret_key"`
 	JwtTtlMinutes time.Duration `json:"jwt_ttl_minutes"`
-}
-
-type Client struct {
-	ClientAddress string        `json:"address"`
-	Timeout       time.Duration `json:"timeout"`
-	RetriesCount  int           `json:"retries_count"`
-	Insecure      bool          `json:"insecure"`
-}
-
-type ClientsConfig struct {
-	SSO Client `json:"sso"`
 }
 
 type GoogleProvider struct {

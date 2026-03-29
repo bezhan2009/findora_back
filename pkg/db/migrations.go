@@ -1,9 +1,9 @@
 package db
 
 import (
-	models2 "BizMart/internal/app/models"
-	"BizMart/internal/app/models/seeds"
-	"BizMart/pkg/logger"
+	models2 "Findora/internal/app/models"
+	"Findora/internal/app/models/seeds"
+	"Findora/pkg/logger"
 	"errors"
 )
 

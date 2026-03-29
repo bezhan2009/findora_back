@@ -1,20 +1,21 @@
 package controllers
 
 import (
-	"BizMart/internal/app/models"
-	"BizMart/internal/app/service"
-	"BizMart/internal/clients/sso/grpc"
-	"BizMart/pkg/errs"
-	"BizMart/pkg/logger"
-	utils2 "BizMart/pkg/utils"
+	"Findora/internal/app/models"
+	"Findora/internal/app/service"
+	"Findora/internal/clients/sso/grpc"
+	"Findora/pkg/errs"
+	"Findora/pkg/logger"
+	utils2 "Findora/pkg/utils"
 	"context"
 	"errors"
-	"github.com/dgrijalva/jwt-go"
-	"github.com/gin-gonic/gin"
-	"github.com/markbates/goth/gothic"
 	"net/http"
 	"os"
 	"time"
+
+	"github.com/dgrijalva/jwt-go"
+	"github.com/gin-gonic/gin"
+	"github.com/markbates/goth/gothic"
 )
 
 // GoogleLogin godoc
@@ -119,23 +120,23 @@ func SignUp(c *gin.Context) {
 		HandleError(c, errs.ErrUsernameIsEmpty)
 		return
 	}
-
-	grpcClient := grpc.GetClient()
-	ctx := context.Background()
-	_, err := grpcClient.Ping(ctx, "ping")
-
-	if err == nil {
-		_, err := grpcClient.SignUp(ctx, user)
-		if err != nil {
-			grpcCode, grpcMsg := parseGRPCError(err)
-			httpCode := grpcCodeToHTTP(grpcCode)
-			c.JSON(httpCode, gin.H{"error": grpcMsg})
-			return
-		}
-
-		c.JSON(http.StatusOK, gin.H{"data": "Registration successful"})
-		return
-	}
+	//
+	//grpcClient := grpc.GetClient()
+	//ctx := context.Background()
+	//_, err := grpcClient.Ping(ctx, "ping")
+	//
+	//if err == nil {
+	//	_, err := grpcClient.SignUp(ctx, user)
+	//	if err != nil {
+	//		grpcCode, grpcMsg := parseGRPCError(err)
+	//		httpCode := grpcCodeToHTTP(grpcCode)
+	//		c.JSON(httpCode, gin.H{"error": grpcMsg})
+	//		return
+	//	}
+	//
+	//	c.JSON(http.StatusOK, gin.H{"data": "Registration successful"})
+	//	return
+	//}
 
 	userID, err := service.CreateUser(user)
 	if err != nil {
@@ -191,23 +192,23 @@ func SignIn(c *gin.Context) {
 		return
 	}
 
-	grpcClient := grpc.GetClient()
-	ctx := context.Background()
-	_, err := grpcClient.Ping(ctx, "ping")
-
-	if err == nil {
-		tokenResponse, err := grpcClient.SignIn(ctx, user)
-		if err != nil {
-			grpcCode, grpcMsg := parseGRPCError(err)
-			httpCode := grpcCodeToHTTP(grpcCode)
-			c.JSON(httpCode, gin.H{"error": grpcMsg})
-			return
-		}
-
-		c.JSON(http.StatusOK, gin.H{"token": tokenResponse})
-		return
-	}
-
+	//grpcClient := grpc.GetClient()
+	//ctx := context.Background()
+	//_, err := grpcClient.Ping(ctx, "ping")
+	//
+	//if err == nil {
+	//	tokenResponse, err := grpcClient.SignIn(ctx, user)
+	//	if err != nil {
+	//		grpcCode, grpcMsg := parseGRPCError(err)
+	//		httpCode := grpcCodeToHTTP(grpcCode)
+	//		c.JSON(httpCode, gin.H{"error": grpcMsg})
+	//		return
+	//	}
+	//
+	//	c.JSON(http.StatusOK, gin.H{"token": tokenResponse})
+	//	return
+	//}
+	//
 	user.HashPassword = utils2.GenerateHash(user.HashPassword)
 
 	user, accessToken, refreshToken, err := service.SignIn(user.Username, user.HashPassword)

@@ -1,7 +1,7 @@
 package middlewares
 
 import (
-	"BizMart/pkg/utils"
+	"Findora/pkg/utils"
 	"fmt"
 	"github.com/gin-gonic/gin"
 	"net/http"

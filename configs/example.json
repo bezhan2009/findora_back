@@ -15,15 +15,15 @@
     "gin_mode": "release",
     "port_run": "8181",
     "server_url": "localhost",
-    "server_name": "BizMart_service",
+    "server_name": "Findora_service",
     "app_id": 2,
     "env": "localhost"
   },
   "postgres_params": {
-    "host": "db",
+    "host": "localhost",
     "port": "5432",
     "user": "postgres",
-    "database": "biz_mart_db",
+    "database": "findora_db",
     "user_database": "users_db",
     "sslmode": "disable"
   },

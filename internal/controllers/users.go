@@ -1,9 +1,9 @@
 package controllers
 
 import (
-	"BizMart/internal/app/models"
-	"BizMart/internal/app/service"
-	"BizMart/pkg/logger"
+	"Findora/internal/app/models"
+	"Findora/internal/app/service"
+	"Findora/pkg/logger"
 	"github.com/gin-gonic/gin"
 	"net/http"
 	"strconv"

@@ -1,11 +1,11 @@
 package controllers
 
 import (
-	"BizMart/internal/app/models"
-	"BizMart/internal/app/service"
-	"BizMart/internal/repository"
-	"BizMart/pkg/errs"
-	"BizMart/pkg/logger"
+	"Findora/internal/app/models"
+	"Findora/internal/app/service"
+	"Findora/internal/repository"
+	"Findora/pkg/errs"
+	"Findora/pkg/logger"
 	"errors"
 	"fmt"
 	"github.com/gin-gonic/gin"

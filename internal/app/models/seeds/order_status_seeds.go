@@ -1,8 +1,8 @@
 package seeds
 
 import (
-	"BizMart/internal/app/models"
-	"BizMart/pkg/logger"
+	"Findora/internal/app/models"
+	"Findora/pkg/logger"
 	"errors"
 	"gorm.io/gorm"
 )

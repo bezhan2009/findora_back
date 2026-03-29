@@ -1,10 +1,10 @@
 package controllers
 
 import (
-	"BizMart/internal/app/models"
-	"BizMart/internal/controllers/middlewares"
-	"BizMart/internal/repository"
-	"BizMart/pkg/errs"
+	"Findora/internal/app/models"
+	"Findora/internal/controllers/middlewares"
+	"Findora/internal/repository"
+	"Findora/pkg/errs"
 	"github.com/gin-gonic/gin"
 	"net/http"
 	"strconv"

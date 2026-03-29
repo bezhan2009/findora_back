@@ -1,10 +1,10 @@
 package service
 
 import (
-	"BizMart/internal/app/models"
-	"BizMart/internal/repository"
-	"BizMart/pkg/errs"
-	"BizMart/pkg/utils"
+	"Findora/internal/app/models"
+	"Findora/internal/repository"
+	"Findora/pkg/errs"
+	"Findora/pkg/utils"
 	"errors"
 )
 
